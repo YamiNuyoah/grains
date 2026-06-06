@@ -1,0 +1,84 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.local
+
+# Logs
+*.log
+worker_error.log
+damask_job.log
+
+# Backup files
+*.bak*
+*.backup*
+server.py.bak*
+
+# Archives
+*.zip
+*.7z
+*.rar
+
+# Runtime outputs
+inference/data/input/
+inference/data/output/
+inference/data/srx_input/
+inference/data/srx_output/
+inference/data/estore_packages/
+
+damask/web_jobs/
+damask/output/
+damask/**/web_jobs/
+
+CA/web_jobs/
+CA/web_raw/
+CA/web_compact/
+
+# Database runtime files
+web/backend/users.db
+*.sqlite
+*.sqlite3
+
+# Node / frontend, in case frontend is copied here
+node_modules/
+dist/
+.vite/
+
+# Docker runtime data
+grain_web_deploy_data/
+pgdata/inference/weights/*.pth
+
+# Model weights - transfer manually
+*.pth
+*.pt
+
+# Runtime database files
+*.db
+web/backend/*.db
+
+# Runtime numpy data
+*.npy
+*.npz
+
+# Compiled objects
+*.o
+*.obj
+*.exe
+*.so
+*.dll
+inference/utility/nl-bayes_20130617/NL_Bayes
+deploy_data/
+grain_web_deploy_data/

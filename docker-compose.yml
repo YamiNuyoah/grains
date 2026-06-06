@@ -1,0 +1,104 @@
+services:
+  db:
+    image: postgres:16
+    container_name: grain_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  system:
+    build:
+      context: .
+      dockerfile: docker/system/Dockerfile
+    container_name: grain_system
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app
+      - "${DATA_HOST_ROOT:-./deploy_data}:/data"
+    depends_on:
+      db:
+        condition: service_healthy
+      dmr:
+        condition: service_started
+      damask:
+        condition: service_started
+      ca:
+        condition: service_started
+    command: >
+      bash -lc "
+      cd /app &&
+      python server.py
+      "
+
+  dmr:
+    build:
+      context: .
+      dockerfile: docker/dmr/Dockerfile
+    container_name: grain_dmr
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./:/app
+      - "${DATA_HOST_ROOT:-./deploy_data}:/data"
+    command: >
+      bash -lc "
+      cd /app &&
+      python services/dmr_service.py
+      "
+
+  damask:
+    build:
+      context: .
+      dockerfile: docker/damask/Dockerfile
+    container_name: grain_damask
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./:/app
+      - "${DATA_HOST_ROOT:-./deploy_data}:/data"
+    entrypoint: []
+    command: ["/bin/bash", "-lc", "cd /app && python3 services/damask_service.py"]
+
+  ca:
+    build:
+      context: .
+      dockerfile: docker/ca/Dockerfile
+    container_name: grain_ca
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./:/app
+      - "${DATA_HOST_ROOT:-./deploy_data}:/data"
+    command: >
+      bash -lc "
+      cd /app &&
+      python services/ca_service.py
+      "
+
+volumes:
+  pgdata:

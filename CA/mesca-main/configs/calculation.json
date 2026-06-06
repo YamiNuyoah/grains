@@ -1,0 +1,135 @@
+{
+  "project_name": "damask_srx_mo14re_literature_based",
+  "damask_input": {
+    "labels_file": "test/damask_model/labels.npy",
+    "pixel_size_file": "test/damask_model/pixel_size.json",
+    "pixel_size_key": "um_per_pixel",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "deformation_energy": {
+      "enabled": true,
+      "file": "test/damask_result/E_store_proxy_raw.npy",
+      "field_name": "stored_energy",
+      "molar_volume_m3_per_mol": 9.37e-06,
+      "convert_to_j_per_mol": true
+    },
+    "orientation": {
+      "generate": true,
+      "field_name": "orientation",
+      "low": 0.0,
+      "high": 360.0,
+      "seed": null
+    },
+    "ca_conversion": {
+      "phase": null,
+      "include_results": true,
+      "update_grain_boundaries": true
+    }
+  },
+  "phase_property": [
+    {
+      "phase_index": 2,
+      "material_properties": {
+        "shear_modulus_20": 80000000000.0,
+        "shear_modulus_800": 32000000000.0,
+        "burgers_vector": 2.73e-10,
+        "srx_activation_energy": 588310.0,
+        "boundary_energy": 1.2
+      },
+      "srx": {
+        "nucleation_ratio1": 1.0,
+        "nucleation_ratio2": 1.0,
+        "criticle_ratio1": 0.7,
+        "criticle_ratio2": 0.3,
+        "c0": 1e+24,
+        "c1": 10,
+        "c2": 500.0,
+        "enable_zener_pinning": 0,
+        "zener_coeff": 1.0,
+        "pinning": 0.03,
+        "pinning_criticle": 0.7,
+        "enable_gbe": 1,
+        "enable_coarsening": 1,
+        "coarsening_frequency": 5
+      },
+      "srv": {
+        "c1": 1e+24,
+        "t0_700": 1.0,
+        "t0_680": 1.0,
+        "t0_650": 1.0,
+        "mode": 0
+      },
+      "mobility": {
+        "coefficient": 16800000000.0,
+        "activation_energy": 588310.0,
+        "scale": 2.0,
+        "gb_scale": 5.0
+      },
+      "driving_force": {
+        "curvature_coefficient": 20.0,
+        "curvature_coefficient_a": 5.0,
+        "curvature_criticle": 0.5,
+        "curvature_criticle_a": 20.0,
+        "curvature_range": 3,
+        "kink_criticle": 20,
+        "curvature_kink": 13.0
+      }
+    }
+  ],
+  "loadcases": [
+    {
+      "mode": "isothermal",
+      "temperature": 1473.15,
+      "total_time": 3600.0
+    },
+    {
+      "mode": "isothermal",
+      "temperature": 1573.15,
+      "total_time": 3600.0
+    },
+    {
+      "mode": "isothermal",
+      "temperature": 1673.15,
+      "total_time": 3600.0
+    },
+    {
+      "mode": "isothermal",
+      "temperature": 1773.15,
+      "total_time": 3600.0
+    },
+    {
+      "mode": "isothermal",
+      "temperature": 1873.15,
+      "total_time": 3600.0
+    }
+  ],
+  "calculation_settings": {
+    "enabled_phase": 2,
+    "srx_grain_start": 100000,
+    "calculate_srx": 1,
+    "thicken_gb": 1,
+    "enable_curvature": 0,
+    "enable_double_curvature": 0,
+    "curvature_driven_criticle": 0.1,
+    "enable_adaptive_timestep": 1,
+    "curvature_offset_scale": 0.1,
+    "max_save_temperature_step": 10.0,
+    "max_save_time_step": 1000.0,
+    "max_step_fraction": 0.1,
+    "max_time_step": 2.0,
+    "max_temperature_step": 2.0,
+    "result_output_frequency": 50,
+    "output_variables": [
+      "N_SRX",
+      "N_SRX_FRACTION",
+      "N_GRAIN",
+      "N_PT_GB"
+    ],
+    "max_output_steps": 10000,
+    "fixed_time_step": 0.001,
+    "stop_srx_fraction": 0.99
+  }
+}

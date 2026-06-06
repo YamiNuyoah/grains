@@ -1,0 +1,6 @@
+1. 启动后端：
+运行server.py文件
+
+2. 启动前端：
+在microstructure-ui里启动网页
+npm run dev
